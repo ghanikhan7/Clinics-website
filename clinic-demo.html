@@ -6,7 +6,7 @@
 <title>Your Clinic Name</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @property --rx{syntax:'<angle>';inherits:false;initial-value:0deg}
 @property --ry{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -41,6 +41,10 @@ nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-f
 .links{display:flex;gap:30px;font-size:.9rem;font-weight:500;color:var(--muted)}
 .links a:hover{color:var(--teal-d)}
 .nav-cta{padding:11px 22px;font-size:.88rem}
+.nav-act{display:flex;align-items:center;gap:10px}
+.lang-sw{display:inline-flex;align-items:center;background:var(--mint);border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.lang-sw button{border:0;background:transparent;color:var(--navy);font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s;line-height:1}
+.lang-sw button[aria-pressed=true]{background:var(--navy);color:#fff}
 
 /* hero */
 .hero{padding:44px 0 80px;background:var(--mist);position:relative;overflow:hidden}
@@ -193,14 +197,46 @@ footer{padding:34px 0 20px;font-size:.84rem;color:var(--muted)}
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
 }
+/* Arabic RTL support */
+html[dir=rtl] body,html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand,html[dir=rtl] .stat b,html[dir=rtl] .card .n{font-family:'Cairo',system-ui,sans-serif;letter-spacing:0}
+html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.28}
+html[dir=rtl] .card .go{text-align:right}
+html[dir=rtl] .card .go::after{content:" ←"}
+html[dir=rtl] .scene-card{left:auto;right:-2%;transform:translateZ(130px) rotate(3deg)}
+html[dir=rtl] .chip.c1{right:auto;left:0}
+html[dir=rtl] .chip.c2{left:auto;right:-4%}
+html[dir=rtl] .frame::before{inset:22px 22px -22px -22px}
+html[dir=rtl] .frame .mini{right:auto;left:-18px}
+html[dir=rtl] .g figcaption{left:auto;right:16px}
+html[dir=rtl] .wa{right:auto;left:16px}
+@media(max-width:900px){
+  html[dir=rtl] .frame::before{inset:14px 10px -14px -10px}
+  html[dir=rtl] .frame .mini{left:-6px}
+}
+@media(max-width:600px){
+  html[dir=rtl] .chip.c2{right:0}
+}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap nav-in">
   <a class="brand" href="#top"><span class="mark"></span><span data-clinic></span></a>
-  <div class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#team">Doctors</a><a href="#gallery">Clinic</a><a href="#book">Contact</a></div>
-  <a class="btn btn-primary nav-cta" href="#book">Book appointment</a>
+  <div class="links">
+    <a href="#services" data-i18n="navServices">Services</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a href="#team" data-i18n="navDoctors">Doctors</a>
+    <a href="#gallery" data-i18n="navClinic">Clinic</a>
+    <a href="#book" data-i18n="navContact">Contact</a>
+  </div>
+  <div class="nav-act">
+    <div class="lang-sw" role="group" aria-label="Language switcher">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+    </div>
+    <a class="btn btn-primary nav-cta" href="#book" data-i18n="bookBtn">Book appointment</a>
+  </div>
 </div></nav>
 
 <main id="top">
@@ -209,7 +245,7 @@ footer{padding:34px 0 20px;font-size:.84rem;color:var(--muted)}
 
   <div id="dyn">
     <section id="services"><div class="wrap">
-      <div class="sec-head rv"><span class="eyebrow">What we offer</span><h2 id="svcTitle"></h2><p id="svcText"></p></div>
+      <div class="sec-head rv"><span class="eyebrow" data-i18n="svcEyebrow">What we offer</span><h2 id="svcTitle"></h2><p id="svcText"></p></div>
       <div class="cards" id="cards"></div>
     </div></section>
 
@@ -219,64 +255,61 @@ footer{padding:34px 0 20px;font-size:.84rem;color:var(--muted)}
   <section class="about" id="about"><div class="wrap split">
     <div class="frame rv"><div class="tilt" data-tilt="6"><img src="images/doctor-patient.jpg" alt="Doctor consulting a patient" loading="lazy"></div></div>
     <div class="rv">
-      <span class="eyebrow">Meet your doctor</span>
+      <span class="eyebrow" data-i18n="aboutEyebrow">Meet your doctor</span>
       <h2 id="aboutTitle"></h2>
       <p id="aboutText"></p>
-      <ul class="ticks">
-        <li>Time for every patient: unhurried consultations and clear explanations</li>
-        <li>Clean, modern rooms with proper hygiene at every visit</li>
-        <li>Appointments by call or WhatsApp, with minimal waiting</li>
-        <li>Treatment plans explained in English, Hindi, Telugu or Urdu</li>
-      </ul>
-      <a class="btn btn-primary" href="#book">Book a visit</a>
+      <ul class="ticks" id="ticks"></ul>
+      <a class="btn btn-primary" href="#book" data-i18n="aboutCta">Book a visit</a>
     </div>
   </div></section>
 
   <section id="gallery" style="padding-top:0"><div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">Inside the clinic</span><h2>A calm, clean space from the moment you walk in</h2></div>
+    <div class="sec-head rv"><span class="eyebrow" data-i18n="galEyebrow">Inside the clinic</span><h2 data-i18n="galTitle">A calm, clean space from the moment you walk in</h2></div>
     <div class="gallery">
-      <figure class="g rv"><img src="images/reception.jpg" alt="Clinic reception" loading="lazy"><figcaption>Reception</figcaption></figure>
-      <figure class="g rv"><img src="images/room.jpg" alt="Consultation room" loading="lazy"><figcaption>Consultation room</figcaption></figure>
-      <figure class="g rv"><img src="images/waiting.jpg" alt="Waiting area" loading="lazy"><figcaption>Waiting area</figcaption></figure>
+      <figure class="g rv"><img src="images/reception.jpg" alt="Clinic reception" loading="lazy"><figcaption data-i18n="gal1">Reception</figcaption></figure>
+      <figure class="g rv"><img src="images/room.jpg" alt="Consultation room" loading="lazy"><figcaption data-i18n="gal2">Consultation room</figcaption></figure>
+      <figure class="g rv"><img src="images/waiting.jpg" alt="Waiting area" loading="lazy"><figcaption data-i18n="gal3">Waiting area</figcaption></figure>
     </div>
   </div></section>
 
   <section class="team" id="team"><div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">Our doctors</span><h2>Specialists under one roof</h2><p>Tap a doctor to see that clinic type.</p></div>
+    <div class="sec-head rv"><span class="eyebrow" data-i18n="teamEyebrow">Our doctors</span><h2 data-i18n="teamTitle">Specialists under one roof</h2><p data-i18n="teamSub">Tap a doctor to see that clinic type.</p></div>
     <div class="tgrid" id="tgrid"></div>
-    <p class="note">Sample team photos. Replace with your clinic's real doctors.</p>
+    <p class="note" data-i18n="teamNote">Sample team photos. Replace with your clinic's real doctors.</p>
   </div></section>
 
   <section id="reviews"><div class="wrap">
-    <div class="sec-head rv"><span class="eyebrow">Patient feedback</span><h2>What patients say</h2></div>
-    <div class="tm">
-      <div class="tc rv"><p>“The doctor listened properly and explained everything in simple words. No rush, and the clinic was very clean.”</p><div class="who"><img src="images/patient1.jpg" alt="Patient"><div><b>Sample patient</b><small>Replace with a real review</small></div></div></div>
-      <div class="tc rv"><p>“I booked on WhatsApp and was seen on time. The staff were polite and the whole process was easy.”</p><div class="who"><img src="images/patient2.jpg" alt="Patient"><div><b>Sample patient</b><small>Replace with a real review</small></div></div></div>
-      <div class="tc rv"><p>“My family now comes here for all check-ups. It is close to home and the doctor knows our history.”</p><div class="who"><div class="av">S</div><div><b>Sample patient</b><small>Replace with a real review</small></div></div></div>
-    </div>
-    <p class="note">These are sample reviews for the demo. Use only real patient reviews on the final site.</p>
+    <div class="sec-head rv"><span class="eyebrow" data-i18n="revEyebrow">Patient feedback</span><h2 data-i18n="revTitle">What patients say</h2></div>
+    <div class="tm" id="tm"></div>
+    <p class="note" data-i18n="revNote">These are sample reviews for the demo. Use only real patient reviews on the final site.</p>
   </div></section>
 
   <section class="book" id="book"><div class="wrap book-grid">
     <div>
-      <div class="sec-head" style="margin-bottom:28px"><span class="eyebrow">Appointments</span><h2>Book your visit</h2></div>
+      <div class="sec-head" style="margin-bottom:28px"><span class="eyebrow" data-i18n="bookEyebrow">Appointments</span><h2 data-i18n="bookTitle">Book your visit</h2></div>
       <form class="form" id="form">
-        <div class="two"><label>Your name<input name="name" required placeholder="Full name"></label><label>Phone number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label></div>
-        <div class="two"><label>Preferred date<input name="date" type="date" required></label><label>Preferred time<select name="time"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
-        <label>Reason for visit<select name="concern" id="concern"></select></label>
-        <button class="btn btn-primary" type="submit" style="justify-content:center">Request appointment</button>
+        <div class="two">
+          <label><span data-i18n="lblName">Your name</span><input name="name" required placeholder="Full name" data-i18n-ph="phName"></label>
+          <label><span data-i18n="lblPhone">Phone number</span><input name="phone" required inputmode="tel" placeholder="Mobile number" data-i18n-ph="phPhone"></label>
+        </div>
+        <div class="two">
+          <label><span data-i18n="lblDate">Preferred date</span><input name="date" type="date" required></label>
+          <label><span data-i18n="lblTime">Preferred time</span><select name="time" id="timeSel"></select></label>
+        </div>
+        <label><span data-i18n="lblReason">Reason for visit</span><select name="concern" id="concern"></select></label>
+        <button class="btn btn-primary" type="submit" style="justify-content:center" data-i18n="submitBtn">Request appointment</button>
       </form>
     </div>
     <div class="info">
-      <div class="row"><h3>Visit us</h3><span data-addr></span></div>
-      <div class="row"><h3>Timings</h3><span data-hours></span></div>
-      <div class="row"><h3>Call or WhatsApp</h3><span data-phone></span></div>
-      <div class="map">Google Map embed goes here</div>
+      <div class="row"><h3 data-i18n="infoVisit">Visit us</h3><span data-addr></span></div>
+      <div class="row"><h3 data-i18n="infoHours">Timings</h3><span data-hours></span></div>
+      <div class="row"><h3 data-i18n="infoCall">Call or WhatsApp</h3><span class="ltr" data-phone></span></div>
+      <div class="map" data-i18n="mapText">Google Map embed goes here</div>
     </div>
   </div></section>
 </main>
 
-<footer><div class="wrap foot"><span>© <span data-clinic></span>. All rights reserved.</span><span>Demo website. Photos are illustrative. Website by AlisTech.</span></div></footer>
+<footer><div class="wrap foot"><span>© <span data-clinic></span>. <span data-i18n="footRights">All rights reserved.</span></span><span data-i18n="footDemo">Demo website. Photos are illustrative. Website by AlisTech.</span></div></footer>
 
 <a class="wa" href="#book" aria-label="Book on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.2c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.400-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.4.200.5.300.1.300.1.900-.1 1.500z"/></svg></a>
 <div class="toast" id="toast"></div>
@@ -285,70 +318,278 @@ footer{padding:34px 0 20px;font-size:.84rem;color:var(--muted)}
 <script>
 /* ===== EDIT THESE FOR EACH CLIENT ===== */
 const CONFIG={
-  doctor:'Dr. Your Name',
-  clinic:'Your Clinic Name',
   phone:'+91 00000 00000',
   whatsapp:'',                       // digits only with country code, e.g. 919876543210
-  address:'Clinic address, Area, City',
-  hours:'Mon to Sat: 9:00 AM to 8:00 PM · Sun: by appointment',
-  stats:[['12+','Years of experience'],['5,000+','Patients treated'],['Same day','Appointment slots'],['4','Languages spoken']] // sample numbers
+  en:{
+    doctor:'Dr. Your Name',
+    clinic:'Your Clinic Name',
+    address:'Clinic address, Area, City',
+    hours:'Mon to Sat: 9:00 AM to 8:00 PM · Sun: by appointment',
+    stats:[['12+','Years of experience'],['5,000+','Patients treated'],['Same day','Appointment slots'],['4','Languages spoken']]
+  },
+  ar:{
+    doctor:'د. اسم الطبيب',
+    clinic:'اسم عيادتك',
+    address:'عنوان العيادة، المنطقة، المدينة',
+    hours:'الإثنين إلى السبت: 9:00 صباحاً – 8:00 مساءً · الأحد: بموعد مسبق',
+    stats:[['+12','سنوات من الخبرة'],['+5,000','مريض تم علاجهم'],['نفس اليوم','مواعيد متاحة'],['4','لغات نتحدثها']]
+  }
 };
 
-/* ===== CLINIC TYPES ===== */
+/* ===== UI STRINGS (EN / AR) ===== */
+const UI={
+  en:{
+    navServices:'Services',navAbout:'About',navDoctors:'Doctors',navClinic:'Clinic',navContact:'Contact',
+    bookBtn:'Book appointment',viewSvc:'View services',
+    openChip:'Appointments open',openSub:'Same-day slots available',
+    svcEyebrow:'What we offer',
+    svcTitle:(bar,clinic)=>`${bar} services at ${clinic}`,
+    svcSub:'Tap any service to request an appointment for it.',
+    bookThis:'Book this',
+    popTests:'Popular tests',commonConcerns:'Common concerns',
+    bookTest:'Book a test',bookConsult:'Book a consultation',
+    aboutEyebrow:'Meet your doctor',
+    aboutTitle:(doc,role)=>`${doc}, ${role}`,
+    aboutText:(qual)=>`${qual}. Add the doctor's experience, hospitals worked at and areas of special interest here.`,
+    ticks:[
+      'Time for every patient: unhurried consultations and clear explanations',
+      'Clean, modern rooms with proper hygiene at every visit',
+      'Appointments by call or WhatsApp, with minimal waiting',
+      'Treatment plans explained clearly in English, Arabic, Hindi or Urdu'
+    ],
+    aboutCta:'Book a visit',
+    galEyebrow:'Inside the clinic',galTitle:'A calm, clean space from the moment you walk in',
+    gal1:'Reception',gal2:'Consultation room',gal3:'Waiting area',
+    teamEyebrow:'Our doctors',teamTitle:'Specialists under one roof',teamSub:'Tap a doctor to see that clinic type.',
+    teamDoc:'Dr. Name Surname',
+    teamNote:'Sample team photos. Replace with your clinic\'s real doctors.',
+    revEyebrow:'Patient feedback',revTitle:'What patients say',
+    reviews:[
+      {p:'“The doctor listened properly and explained everything in simple words. No rush, and the clinic was very clean.”',img:'patient1.jpg',name:'Sample patient',sub:'Replace with a real review'},
+      {p:'“I booked on WhatsApp and was seen on time. The staff were polite and the whole process was easy.”',img:'patient2.jpg',name:'Sample patient',sub:'Replace with a real review'},
+      {p:'“My family now comes here for all check-ups. It is close to home and the doctor knows our history.”',av:'S',name:'Sample patient',sub:'Replace with a real review'}
+    ],
+    revNote:'These are sample reviews for the demo. Use only real patient reviews on the final site.',
+    bookEyebrow:'Appointments',bookTitle:'Book your visit',
+    lblName:'Your name',phName:'Full name',
+    lblPhone:'Phone number',phPhone:'Mobile number',
+    lblDate:'Preferred date',lblTime:'Preferred time',
+    times:['Morning','Afternoon','Evening'],
+    lblReason:'Reason for visit',otherReason:'Other / not sure',
+    submitBtn:'Request appointment',
+    infoVisit:'Visit us',infoHours:'Timings',infoCall:'Call or WhatsApp',
+    mapText:'Google Map embed goes here',
+    footRights:'All rights reserved.',
+    footDemo:'Demo website. Photos are illustrative. Website by AlisTech.',
+    barLbl:'Demo: clinic type',
+    toast:'Request received (demo). The clinic will confirm by phone.',
+    waText:(f)=>`Hello, I'd like to book an appointment.%0AName: ${encodeURIComponent(f.name)}%0APhone: ${encodeURIComponent(f.phone)}%0ADate: ${f.date} (${encodeURIComponent(f.time)})%0AReason: ${encodeURIComponent(f.concern)}`
+  },
+  ar:{
+    navServices:'الخدمات',navAbout:'عن الطبيب',navDoctors:'الأطباء',navClinic:'العيادة',navContact:'تواصل معنا',
+    bookBtn:'احجز موعداً',viewSvc:'عرض الخدمات',
+    openChip:'المواعيد متاحة',openSub:'تتوفر مواعيد في نفس اليوم',
+    svcEyebrow:'ما نقدمه',
+    svcTitle:(bar,clinic)=>`خدمات ${bar} في ${clinic}`,
+    svcSub:'اختر أي خدمة لطلب حجز موعد لها.',
+    bookThis:'احجز هذه الخدمة',
+    popTests:'التحاليل الشائعة',commonConcerns:'الحالات الشائعة',
+    bookTest:'احجز تحليلاً',bookConsult:'احجز استشارة',
+    aboutEyebrow:'تعرّف على طبيبك',
+    aboutTitle:(doc,role)=>`${doc}، ${role}`,
+    aboutText:(qual)=>`${qual}. أضف هنا سنوات خبرة الطبيب، والمستشفيات التي عمل بها، ومجالات اهتمامه الطبي.`,
+    ticks:[
+      'وقت كافٍ لكل مريض: استشارات غير مستعجلة وشرح واضح ومبسّط',
+      'غرف نظيفة وحديثة مع أعلى معايير التعقيم والنظافة في كل زيارة',
+      'حجز المواعيد عبر الاتصال أو واتساب مع أقل وقت انتظار ممكن',
+      'شرح خطط العلاج بوضوح باللغتين العربية والإنجليزية وغيرها'
+    ],
+    aboutCta:'احجز زيارة',
+    galEyebrow:'داخل العيادة',galTitle:'مساحة هادئة ونظيفة منذ لحظة دخولك',
+    gal1:'الاستقبال',gal2:'غرفة الكشف',gal3:'صالة الانتظار',
+    teamEyebrow:'أطباؤنا',teamTitle:'نخبة من الأخصائيين تحت سقف واحد',teamSub:'اضغط على أي طبيب لعرض تخصص عيادته.',
+    teamDoc:'د. الاسم الكامل',
+    teamNote:'صور توضيحية للفريق الطبي. استبدلها بصور أطباء عيادتك الحقيقيين.',
+    revEyebrow:'آراء المرضى',revTitle:'ماذا يقول مرضانا',
+    reviews:[
+      {p:'«استمع الطبيب إليّ باهتمام وشرح كل شيء بكلمات بسيطة دون استعجال، وكانت العيادة في غاية النظافة.»',img:'patient1.jpg',name:'مريض تجريبي',sub:'استبدلها بتقييم حقيقي'},
+      {p:'«حجزت عبر واتساب ودخلت في الموعد المحدد تماماً. الطاقم لطيف للغاية وكانت الإجراءات سهلة وسريعة.»',img:'patient2.jpg',name:'مريض تجريبي',sub:'استبدلها بتقييم حقيقي'},
+      {p:'«أصبحت عائلتي تأتي إلى هنا لجميع الفحوصات. العيادة قريبة من المنزل والطبيب يتابع تاريخنا الصحي بدقة.»',av:'س',name:'مريض تجريبي',sub:'استبدلها بتقييم حقيقي'}
+    ],
+    revNote:'هذه تقييمات تجريبية للعرض فقط. استخدم تقييمات المرضى الحقيقية في الموقع النهائي.',
+    bookEyebrow:'المواعيد',bookTitle:'احجز زيارتك',
+    lblName:'الاسم الكامل',phName:'أدخل اسمك الكامل',
+    lblPhone:'رقم الهاتف',phPhone:'رقم الجوال',
+    lblDate:'التاريخ المفضل',lblTime:'الوقت المفضل',
+    times:['صباحاً','ظهراً','مساءً'],
+    lblReason:'سبب الزيارة',otherReason:'أخرى / غير متأكد',
+    submitBtn:'إرسال طلب الحجز',
+    infoVisit:'موقعنا',infoHours:'ساعات العمل',infoCall:'اتصال أو واتساب',
+    mapText:'يتم تضمين خريطة جوجل هنا',
+    footRights:'جميع الحقوق محفوظة.',
+    footDemo:'موقع تجريبي. الصور توضيحية. تصميم الموقع بواسطة AlisTech.',
+    barLbl:'عرض: نوع العيادة',
+    toast:'تم استلام طلبك (عرض تجريبي). ستتواصل معك العيادة هاتفياً للتأكيد.',
+    waText:(f)=>`مرحباً، أرغب في حجز موعد.%0Aالاسم: ${encodeURIComponent(f.name)}%0Aالهاتف: ${encodeURIComponent(f.phone)}%0Aالتاريخ: ${f.date} (${encodeURIComponent(f.time)})%0Aالسبب: ${encodeURIComponent(f.concern)}`
+  }
+};
+
+/* ===== CLINIC TYPES (EN + AR) ===== */
 const TYPES=[
- {k:'general',bar:'General Physician',role:'Family Physician',qual:'MBBS, MD (General Medicine)',scene:'general.jpg',
-  kicker:'Family & general medicine',h1:'Trusted care for every member of your family',
-  lead:'From fever and infections to diabetes and blood pressure care, get a thorough check-up and a clear plan in one visit.',
-  svc:['Fever & infections','Diabetes & BP care','Health check-ups','Vaccinations','Thyroid & lifestyle care','Long-term illness follow-up'],
-  concerns:['Fever','Cough & cold','Weakness','Stomach pain','Diabetes','High BP','Headache','Body pain'],
-  focusH:'One doctor who knows your whole family',focusP:'Regular check-ups catch small problems early. We keep your history in one place so every visit builds on the last.'},
- {k:'dental',bar:'Dental',role:'Dental Surgeon',qual:'BDS, MDS',scene:'dental.jpg',
-  kicker:'Dental & oral care',h1:'Healthy smiles, gentle hands',
-  lead:'Pain-free check-ups, cleaning, fillings, root canals and braces, with every step explained before we begin.',
-  svc:['Check-up & cleaning','Root canal treatment','Braces & aligners','Implants & crowns','Teeth whitening','Children\'s dentistry'],
-  concerns:['Tooth pain','Bleeding gums','Crooked teeth','Missing teeth','Sensitivity','Bad breath','Stained teeth','Wisdom tooth'],
-  focusH:'Comfortable dental care for all ages',focusP:'Modern equipment, strict sterilisation and a patient approach, so even nervous patients feel at ease.'},
- {k:'skin',bar:'Skin & Cosmetic',role:'Dermatologist',qual:'MBBS, MD (Dermatology)',scene:'skin.jpg',
-  kicker:'Skin, hair & cosmetic care',h1:'Skin care that starts with listening',
-  lead:'Acne, pigmentation, hair fall and allergies are treated after a careful examination, not a one-size-fits-all cream.',
-  svc:['Acne & scar care','Pigmentation','Hair fall treatment','Laser & rejuvenation','Skin allergy','Anti-ageing care'],
-  concerns:['Pimples','Dark spots','Hair thinning','Dandruff','Rashes','Eczema','Warts','Dull skin'],
-  focusH:'Clear plans for healthier skin and hair',focusP:'Every treatment plan is matched to your skin type and lifestyle, with honest advice about what to expect and how long it takes.'},
- {k:'eye',bar:'Eye',role:'Eye Specialist',qual:'MBBS, MS (Ophthalmology)',scene:'eye.jpg',
-  kicker:'Eye care & vision',h1:'Clear vision starts with a proper eye check',
-  lead:'Complete eye examinations, spectacle prescriptions and screening for common eye conditions, for children and adults.',
-  svc:['Complete eye exam','Spectacles & lenses','Cataract evaluation','Glaucoma screening','Retina check','Children\'s vision care'],
-  concerns:['Blurred vision','Eye strain','Red eyes','Dry eyes','Watering','Headache with vision','Floaters','Squint'],
-  focusH:'Advanced checks for every age',focusP:'From a child\'s first eye test to senior cataract screening, we use accurate equipment and explain every result.'},
- {k:'child',bar:'Child & Maternity',role:'Child & Maternity Specialist',qual:'MBBS, DCH, DGO',scene:'child.jpg',
-  kicker:'Child & mother care',h1:'Gentle care for little ones and expecting mothers',
-  lead:'Child-friendly check-ups, vaccinations and growth monitoring, along with antenatal care for mothers-to-be.',
-  svc:['Child health check-up','Vaccinations','Growth & development','Nutrition guidance','Antenatal check-ups','Newborn care'],
-  concerns:['Fever','Cough & cold','Poor appetite','Stomach pain','Allergies','Late milestones','Pregnancy care','Feeding support'],
-  focusH:'A friendly clinic children are not afraid of',focusP:'Colourful rooms, patient doctors and plain-language advice for parents at every stage from newborn to teenage years.'},
- {k:'physio',bar:'Physiotherapy',role:'Physiotherapist',qual:'BPT, MPT',scene:'physio.jpg',
-  kicker:'Physiotherapy & rehab',h1:'Move without pain, recover with confidence',
-  lead:'Personalised exercise and therapy plans for back pain, joint problems, injuries and post-surgery recovery.',
-  svc:['Pain management','Back & neck care','Post-injury rehab','Post-surgery rehab','Sports rehabilitation','Mobility & balance'],
-  concerns:['Back pain','Neck pain','Knee pain','Frozen shoulder','Sciatica','Sprains','Stroke recovery','Posture'],
-  focusH:'Hands-on therapy and guided exercise',focusP:'Each session is planned around your progress. You leave with exercises to continue at home.'},
- {k:'lab',bar:'Lab & Diagnostics',role:'Pathologist & Lab Director',qual:'MBBS, MD (Pathology)',scene:'lab.jpg',scene2:'lab2.jpg',
-  kicker:'Diagnostic laboratory',h1:'Accurate tests, clear reports',
-  lead:'Blood, urine and health-package tests with careful processing, quick reports and home sample collection.',
-  svc:['Blood tests','Urine tests','Diabetes profile','Thyroid & hormone tests','Lipid profile','Health check-up packages'],
-  concerns:['CBC','HbA1c','Lipid profile','TSH','Vitamin D','Liver function','Kidney function','Urine routine'],
-  focusH:'Reliable results you can take to any doctor',focusP:'Trained technicians, calibrated machines and reports that are easy to read. Home collection is available on request.'},
- {k:'ayur',bar:'Ayurveda',role:'Ayurveda Physician',qual:'BAMS',scene:'ayurveda.jpg',
-  kicker:'Ayurveda & wellness',h1:'Natural healing, guided by tradition',
-  lead:'Consultation, herbal treatment and therapies like Panchakarma, focused on long-term balance and well-being.',
-  svc:['Panchakarma therapy','Detox & cleansing','Stress & sleep care','Digestive wellness','Joint & pain relief','Herbal treatments'],
-  concerns:['Joint pain','Stress','Sleep issues','Acidity','Skin problems','Weight care','Hair care','Fatigue'],
-  focusH:'Treatment for the whole person',focusP:'We look at diet, routine and constitution before suggesting therapy, and we explain what each treatment is meant to do.'}
+ {k:'general',scene:'general.jpg',
+  en:{
+    bar:'General Physician',role:'Family Physician',qual:'MBBS, MD (General Medicine)',
+    kicker:'Family & general medicine',h1:'Trusted care for every member of your family',
+    lead:'From fever and infections to diabetes and blood pressure care, get a thorough check-up and a clear plan in one visit.',
+    svc:['Fever & infections','Diabetes & BP care','Health check-ups','Vaccinations','Thyroid & lifestyle care','Long-term illness follow-up'],
+    concerns:['Fever','Cough & cold','Weakness','Stomach pain','Diabetes','High BP','Headache','Body pain'],
+    focusH:'One doctor who knows your whole family',focusP:'Regular check-ups catch small problems early. We keep your history in one place so every visit builds on the last.'
+  },
+  ar:{
+    bar:'الطب العام',role:'طبيب أسرة وطب عام',qual:'بكالوريوس الطب والجراحة، دكتوراه الطب الباطني',
+    kicker:'طب الأسرة والطب العام',h1:'رعاية طبية موثوقة لكل فرد في عائلتك',
+    lead:'من الحمى والعدوى إلى متابعة السكري وضغط الدم، احصل على فحص شامل وخطة علاج واضحة في زيارة واحدة.',
+    svc:['علاج الحمى والعدوى','متابعة السكري والضغط','الفحوصات الدورية الشاملة','التطعيمات واللقاحات','الغدة الدرقية ونمط الحياة','متابعة الأمراض المزمنة'],
+    concerns:['الحمى','السعال والزكام','الإرهاق العام','آلام المعدة','السكري','ارتفاع الضغط','الصداع','آلام الجسم'],
+    focusH:'طبيب واحد يعرف التاريخ الصحي لعائلتك بالكامل',focusP:'الفحوصات المنتظمة تكتشف المشكلات الصغيرة مبكراً. نحتفظ بسجلك الصحي في مكان واحد لتكون كل زيارة متابعة دقيقة لما قبلها.'
+  }
+ },
+ {k:'dental',scene:'dental.jpg',
+  en:{
+    bar:'Dental',role:'Dental Surgeon',qual:'BDS, MDS',
+    kicker:'Dental & oral care',h1:'Healthy smiles, gentle hands',
+    lead:'Pain-free check-ups, cleaning, fillings, root canals and braces, with every step explained before we begin.',
+    svc:['Check-up & cleaning','Root canal treatment','Braces & aligners','Implants & crowns','Teeth whitening','Children\'s dentistry'],
+    concerns:['Tooth pain','Bleeding gums','Crooked teeth','Missing teeth','Sensitivity','Bad breath','Stained teeth','Wisdom tooth'],
+    focusH:'Comfortable dental care for all ages',focusP:'Modern equipment, strict sterilisation and a patient approach, so even nervous patients feel at ease.'
+  },
+  ar:{
+    bar:'طب الأسنان',role:'جراح وأخصائي أسنان',qual:'بكالوريوس وماجستير جراحة الأسنان',
+    kicker:'طب وجراحة الأسنان والفم',h1:'ابتسامة صحية برعاية لطيفة ودقيقة',
+    lead:'فحوصات دون ألم، تنظيف الأسنان، الحشوات، علاج الجذور والتقويم، مع شرح كل خطوة بوضوح قبل البدء.',
+    svc:['الفحص وتنظيف الأسنان','علاج جذور وعصب الأسنان','التقويم والمصففات الشفافة','زراعة وتلبيس الأسنان','تبييض الأسنان','طب أسنان الأطفال'],
+    concerns:['ألم الأسنان','نزيف اللثة','اعوجاج الأسنان','فقدان الأسنان','حساسية الأسنان','رائحة الفم','تصبّغ الأسنان','ضرس العقل'],
+    focusH:'عناية مريحة بالأسنان لجميع الأعمار',focusP:'أجهزة حديثة، تعقيم صارم وأسلوب هادئ وصبور ليشعر حتى المرضى المتوترون بالراحة والاطمئنان.'
+  }
+ },
+ {k:'skin',scene:'skin.jpg',
+  en:{
+    bar:'Skin & Cosmetic',role:'Dermatologist',qual:'MBBS, MD (Dermatology)',
+    kicker:'Skin, hair & cosmetic care',h1:'Skin care that starts with listening',
+    lead:'Acne, pigmentation, hair fall and allergies are treated after a careful examination, not a one-size-fits-all cream.',
+    svc:['Acne & scar care','Pigmentation','Hair fall treatment','Laser & rejuvenation','Skin allergy','Anti-ageing care'],
+    concerns:['Pimples','Dark spots','Hair thinning','Dandruff','Rashes','Eczema','Warts','Dull skin'],
+    focusH:'Clear plans for healthier skin and hair',focusP:'Every treatment plan is matched to your skin type and lifestyle, with honest advice about what to expect and how long it takes.'
+  },
+  ar:{
+    bar:'الجلدية والتجميل',role:'أخصائي الأمراض الجلدية والتجميل',qual:'بكالوريوس الطب، دكتوراه الأمراض الجلدية',
+    kicker:'العناية بالبشرة والشعر والتجميل',h1:'عناية بالبشرة تبدأ بالاستماع والتشخيص الدقيق',
+    lead:'نعالج حب الشباب والتصبغات وتساقط الشعر والحساسية بعد فحص دقيق، وليس بوصفات موحدة تناسب الجميع.',
+    svc:['علاج حب الشباب والندبات','علاج التصبغات والبقع','علاج تساقط الشعر','الليزر وتجديد البشرة','علاج حساسية الجلد','العناية بمكافحة الشيخوخة'],
+    concerns:['الحبوب والبثور','البقع الداكنة','خفة الشعر','القشرة','الطفح الجلدي','الإكزيما','الثآليل','بهتان البشرة'],
+    focusH:'خطط واضحة لبشرة أكثر نضارة وشعر صحي',focusP:'نضع خطة علاج مخصصة لنوع بشرتك ونمط حياتك، مع نصائح صادقة حول النتائج المتوقعة والمدة الزمنية اللازمة.'
+  }
+ },
+ {k:'eye',scene:'eye.jpg',
+  en:{
+    bar:'Eye',role:'Eye Specialist',qual:'MBBS, MS (Ophthalmology)',
+    kicker:'Eye care & vision',h1:'Clear vision starts with a proper eye check',
+    lead:'Complete eye examinations, spectacle prescriptions and screening for common eye conditions, for children and adults.',
+    svc:['Complete eye exam','Spectacles & lenses','Cataract evaluation','Glaucoma screening','Retina check','Children\'s vision care'],
+    concerns:['Blurred vision','Eye strain','Red eyes','Dry eyes','Watering','Headache with vision','Floaters','Squint'],
+    focusH:'Advanced checks for every age',focusP:'From a child\'s first eye test to senior cataract screening, we use accurate equipment and explain every result.'
+  },
+  ar:{
+    bar:'طب العيون',role:'أخصائي طب وجراحة العيون',qual:'بكالوريوس الطب، ماجستير طب وجراحة العيون',
+    kicker:'رعاية العيون وتصحيح النظر',h1:'الرؤية الواضحة تبدأ بفحص دقيق للعين',
+    lead:'فحوصات شاملة للعيون، قياس النظر والنظارات، والكشف المبكر عن أمراض العيون الشائعة للأطفال والكبار.',
+    svc:['فحص شامل للعين','قياس النظارات والعدسات','تقييم المياه البيضاء','فحص ضغط العين (الجلوكوما)','فحص الشبكية','رعاية نظر الأطفال'],
+    concerns:['تشوش الرؤية','إجهاد العين','احمرار العين','جفاف العين','دمعان العين','صداع النظر','الذبابة الطائرة','الحول'],
+    focusH:'فحوصات متقدمة لجميع الأعمار',focusP:'من أول فحص نظر لطفلك وحتى فحوصات المياه البيضاء لكبار السن، نستخدم أجهزة دقيقة ونشرح لك كل نتيجة بوضوح.'
+  }
+ },
+ {k:'child',scene:'child.jpg',
+  en:{
+    bar:'Child & Maternity',role:'Child & Maternity Specialist',qual:'MBBS, DCH, DGO',
+    kicker:'Child & mother care',h1:'Gentle care for little ones and expecting mothers',
+    lead:'Child-friendly check-ups, vaccinations and growth monitoring, along with antenatal care for mothers-to-be.',
+    svc:['Child health check-up','Vaccinations','Growth & development','Nutrition guidance','Antenatal check-ups','Newborn care'],
+    concerns:['Fever','Cough & cold','Poor appetite','Stomach pain','Allergies','Late milestones','Pregnancy care','Feeding support'],
+    focusH:'A friendly clinic children are not afraid of',focusP:'Colourful rooms, patient doctors and plain-language advice for parents at every stage from newborn to teenage years.'
+  },
+  ar:{
+    bar:'الأطفال والأمومة',role:'أخصائي طب الأطفال والأمومة',qual:'بكالوريوس الطب، دبلوم طب الأطفال والنساء والتوليد',
+    kicker:'رعاية الأم والطفل',h1:'رعاية حنونة لصغاركم وللأمهات الحوامل',
+    lead:'فحوصات مريحة للأطفال، التطعيمات ومتابعة النمو والتطور، إلى جانب متابعة الحمل ورعاية الأمهات.',
+    svc:['فحص صحة الأطفال','جدول التطعيمات','متابعة النمو والتطور','إرشادات التغذية','متابعة الحمل','رعاية حديثي الولادة'],
+    concerns:['الحمى','السعال والبرد','ضعف الشهية','آلام البطن','الحساسية','تأخر النمو','رعاية الحمل','دعم الرضاعة'],
+    focusH:'عيادة ودودة لا يخشى الأطفال زيارتها',focusP:'غرف مريحة، أطباء صبورون وإرشادات بلغة بسيطة للوالدين في كل مرحلة من الولادة وحتى سن المراهقة.'
+  }
+ },
+ {k:'physio',scene:'physio.jpg',
+  en:{
+    bar:'Physiotherapy',role:'Physiotherapist',qual:'BPT, MPT',
+    kicker:'Physiotherapy & rehab',h1:'Move without pain, recover with confidence',
+    lead:'Personalised exercise and therapy plans for back pain, joint problems, injuries and post-surgery recovery.',
+    svc:['Pain management','Back & neck care','Post-injury rehab','Post-surgery rehab','Sports rehabilitation','Mobility & balance'],
+    concerns:['Back pain','Neck pain','Knee pain','Frozen shoulder','Sciatica','Sprains','Stroke recovery','Posture'],
+    focusH:'Hands-on therapy and guided exercise',focusP:'Each session is planned around your progress. You leave with exercises to continue at home.'
+  },
+  ar:{
+    bar:'العلاج الطبيعي',role:'أخصائي العلاج الطبيعي والتأهيل',qual:'بكالوريوس وماجستير العلاج الطبيعي',
+    kicker:'العلاج الطبيعي وإعادة التأهيل',h1:'تحرّك دون ألم، وتعافَ بثقة وأمان',
+    lead:'برامج تمارين وعلاج طبيعي مخصصة لآلام الظهر والمفاصل والإصابات والتأهيل بعد العمليات الجراحية.',
+    svc:['تخفيف وعلاج الألم','علاج آلام الظهر والرقبة','التأهيل بعد الإصابات','التأهيل بعد الجراحة','تأهيل الإصابات الرياضية','تحسين الحركة والتوازن'],
+    concerns:['ألم الظهر','ألم الرقبة','ألم الركبة','تيبس الكتف','عرق النسا','الالتواءات','تأهيل الجلطات','تقويم القوام'],
+    focusH:'علاج يدوي وتمارين موجّهة خطوة بخطوة',focusP:'تُصمم كل جلسة وفقاً لمستوى تقدمك، وتغادر العيادة بتمارين واضحة يمكنك مواصلتها بسهولة في المنزل.'
+  }
+ },
+ {k:'lab',scene:'lab.jpg',scene2:'lab2.jpg',
+  en:{
+    bar:'Lab & Diagnostics',role:'Pathologist & Lab Director',qual:'MBBS, MD (Pathology)',
+    kicker:'Diagnostic laboratory',h1:'Accurate tests, clear reports',
+    lead:'Blood, urine and health-package tests with careful processing, quick reports and home sample collection.',
+    svc:['Blood tests','Urine tests','Diabetes profile','Thyroid & hormone tests','Lipid profile','Health check-up packages'],
+    concerns:['CBC','HbA1c','Lipid profile','TSH','Vitamin D','Liver function','Kidney function','Urine routine'],
+    focusH:'Reliable results you can take to any doctor',focusP:'Trained technicians, calibrated machines and reports that are easy to read. Home collection is available on request.'
+  },
+  ar:{
+    bar:'المختبر والتحاليل',role:'أخصائي علم الأمراض ومدير المختبر',qual:'بكالوريوس الطب، دكتوراه علم الأمراض والمختبرات',
+    kicker:'المختبر الطبي والتحاليل التشخيصية',h1:'تحاليل دقيقة وتقارير واضحة وسريعة',
+    lead:'تحاليل الدم والبول وباقات الفحص الشامل بمعالجة دقيقة، وتقارير سريعة، وخدمة سحب العينات من المنزل.',
+    svc:['تحاليل الدم الشاملة','تحاليل البول','باقة فحص السكري','الغدة الدرقية والهرمونات','تحليل الدهون والكوليسترول','باقات الفحص الطبي الشامل'],
+    concerns:['صورة الدم (CBC)','السكر التراكمي (HbA1c)','الدهون والكوليسترول','الغدة الدرقية (TSH)','فيتامين د','وظائف الكبد','وظائف الكلى','تحليل البول'],
+    focusH:'نتائج موثوقة يمكنك تقديمها لأي طبيب',focusP:'فنيون مؤهلون، أجهزة معايرة بدقة، وتقارير سهلة القراءة. تتوفر خدمة سحب العينات المنزلية عند الطلب.'
+  }
+ },
+ {k:'ayur',scene:'ayurveda.jpg',
+  en:{
+    bar:'Ayurveda',role:'Ayurveda Physician',qual:'BAMS',
+    kicker:'Ayurveda & wellness',h1:'Natural healing, guided by tradition',
+    lead:'Consultation, herbal treatment and therapies like Panchakarma, focused on long-term balance and well-being.',
+    svc:['Panchakarma therapy','Detox & cleansing','Stress & sleep care','Digestive wellness','Joint & pain relief','Herbal treatments'],
+    concerns:['Joint pain','Stress','Sleep issues','Acidity','Skin problems','Weight care','Hair care','Fatigue'],
+    focusH:'Treatment for the whole person',focusP:'We look at diet, routine and constitution before suggesting therapy, and we explain what each treatment is meant to do.'
+  },
+  ar:{
+    bar:'الأيورفيدا',role:'طبيب أيورفيدا وعلاج طبيعي',qual:'بكالوريوس طب وجراحة الأيورفيدا (BAMS)',
+    kicker:'الأيورفيدا والعافية الطبيعية',h1:'شفاء طبيعي مستوحى من الطب التقليدي الأصيل',
+    lead:'استشارات طبية، علاجات عشبية طبيعية، وجلسات بانشاكارما تركز على التوازن الجسدي والعافية على المدى الطويل.',
+    svc:['علاج بانشاكارما','التخلص من السموم والتنقية','تخفيف التوتر وتحسين النوم','صحة الجهاز الهضمي','تخفيف آلام المفاصل','العلاجات العشبية الطبيعية'],
+    concerns:['آلام المفاصل','التوتر والقلق','اضطرابات النوم','الحموضة','مشكلات البشرة','تنظيم الوزن','العناية بالشعر','الإرهاق المستمر'],
+    focusH:'علاج شمولي للجسم والذهن معاً',focusP:'نقيّم نظامك الغذائي وروتينك اليومي وطبيعة جسمك قبل اقتراح العلاج، ونشرح لك هدف كل جلسة بوضوح.'
+  }
+ }
 ];
 
-const TEAM=[ // [type key, role] for the 6 faces in team.jpg (3 columns x 2 rows)
- ['general','General Physician'],['skin','Dermatologist'],['dental','Dental Surgeon'],
- ['child','Child & Maternity'],['ayur','Ayurveda Physician'],['eye','Eye Specialist']];
+const TEAM=[
+  {k:'general',en:'General Physician',ar:'طبيب عام وأسرة'},
+  {k:'skin',en:'Dermatologist',ar:'أخصائي أمراض جلدية'},
+  {k:'dental',en:'Dental Surgeon',ar:'جراح أسنان'},
+  {k:'child',en:'Child & Maternity',ar:'طب الأطفال والأمومة'},
+  {k:'ayur',en:'Ayurveda Physician',ar:'طبيب أيورفيدا'},
+  {k:'eye',en:'Eye Specialist',ar:'أخصائي طب العيون'}
+];
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -362,9 +603,14 @@ document.addEventListener('error',e=>{
   t.replaceWith(d);
 },true);
 
+const urlLang=new URLSearchParams(location.search).get('lang');
+let lang=(urlLang==='ar'||urlLang==='en')?urlLang:(localStorage.getItem('clinic_lang')==='ar'?'ar':'en');
 let current=TYPES[0], io;
-function observe(){ if(!io){io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12})}
-  $$('.rv:not(.in)').forEach(el=>io.observe(el)); }
+
+function observe(){
+  if(!io){io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12})}
+  $$('.rv:not(.in)').forEach(el=>io.observe(el));
+}
 
 function bindTilt(root=document){
   if(reduce)return;
@@ -388,53 +634,66 @@ function heroTilt(){
 }
 
 function renderStatic(){
-  $$('[data-clinic]').forEach(e=>e.textContent=CONFIG.clinic);
-  $$('[data-addr]').forEach(e=>e.textContent=CONFIG.address);
-  $$('[data-hours]').forEach(e=>e.textContent=CONFIG.hours);
+  const u=UI[lang], cfg=CONFIG[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $$('.lang-sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $$('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(typeof u[k]==='string') el.textContent=u[k];});
+  $$('[data-i18n-ph]').forEach(el=>{const k=el.dataset.i18nPh; if(u[k]) el.placeholder=u[k];});
+  $$('[data-clinic]').forEach(e=>e.textContent=cfg.clinic);
+  $$('[data-addr]').forEach(e=>e.textContent=cfg.address);
+  $$('[data-hours]').forEach(e=>e.textContent=cfg.hours);
   $$('[data-phone]').forEach(e=>e.textContent=CONFIG.phone);
-  $('#stats').innerHTML=CONFIG.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
-  $('#tgrid').innerHTML=TEAM.map((m,i)=>`<div class="t rv" data-type="${m[0]}" data-tilt="7"><div class="crop" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*100}%"></div><div class="in"><b>Dr. Name Surname</b><span>${m[1]}</span></div></div>`).join('');
+  $('#stats').innerHTML=cfg.stats.map(s=>`<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+  $('#ticks').innerHTML=u.ticks.map(t=>`<li>${t}</li>`).join('');
+  $('#tgrid').innerHTML=TEAM.map((m,i)=>`<div class="t rv" data-type="${m.k}" data-tilt="7"><div class="crop" style="background-position:${(i%3)*50}% ${Math.floor(i/3)*100}%"></div><div class="in"><b>${u.teamDoc}</b><span>${m[lang]}</span></div></div>`).join('');
   $$('.t').forEach(t=>t.addEventListener('click',()=>{setType(t.dataset.type);scrollTo({top:0,behavior:'smooth'})}));
-  $('#bar').innerHTML='<span class="lbl">Demo: clinic type</span>'+TYPES.map(t=>`<button data-k="${t.k}" aria-pressed="false">${t.bar}</button>`).join('');
+  $('#tm').innerHTML=u.reviews.map(r=>`<div class="tc rv"><p>${r.p}</p><div class="who">${r.img?`<img src="images/${r.img}" alt="${r.name}">`:`<div class="av">${r.av}</div>`}<div><b>${r.name}</b><small>${r.sub}</small></div></div></div>`).join('');
+  $('#timeSel').innerHTML=u.times.map(t=>`<option>${t}</option>`).join('');
+  $('#bar').innerHTML=`<span class="lbl">${u.barLbl}</span>`+TYPES.map(t=>`<button data-k="${t.k}" aria-pressed="${t.k===current.k}">${t[lang].bar}</button>`).join('');
   $$('#bar button').forEach(b=>b.addEventListener('click',()=>setType(b.dataset.k)));
+  bindTilt($('#team'));
+  observe();
 }
 
 function renderType(t){
-  current=t; document.title=`${CONFIG.clinic} | ${t.kicker}`;
+  current=t;
+  const u=UI[lang], cfg=CONFIG[lang], tr=t[lang];
+  document.title=`${cfg.clinic} | ${tr.kicker}`;
   $$('#bar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===t.k));
   const active=$(`#bar button[data-k="${t.k}"]`); if(active) active.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
 
   $('#hero').innerHTML=`
    <div>
-     <span class="eyebrow">${t.kicker}</span>
-     <h1>${t.h1}</h1>
-     <p class="lead">${t.lead}</p>
-     <div class="cta-row"><a class="btn btn-primary" href="#book">Book appointment</a><a class="btn btn-ghost" href="#services">View services</a></div>
-     <div class="doc-line"><div><b>${CONFIG.doctor}</b>${t.role} · ${t.qual}</div></div>
+     <span class="eyebrow">${tr.kicker}</span>
+     <h1>${tr.h1}</h1>
+     <p class="lead">${tr.lead}</p>
+     <div class="cta-row"><a class="btn btn-primary" href="#book">${u.bookBtn}</a><a class="btn btn-ghost" href="#services">${u.viewSvc}</a></div>
+     <div class="doc-line"><div><b>${cfg.doctor}</b>${tr.role} · ${tr.qual}</div></div>
    </div>
    <div class="stage"><div class="stage-in">
      <div class="ring r2"></div><div class="disc"></div><div class="ring"></div>
-     <img class="doc" src="images/hero-doctor.png" alt="${CONFIG.doctor}">
-     <div class="scene-card">${IMG(t.scene,t.bar,true)}</div>
-     <div class="chip c1"><i></i><div>Appointments open<small>Same-day slots available</small></div></div>
-     <div class="chip c2"><i></i><div>${t.bar}<small>${t.role}</small></div></div>
+     <img class="doc" src="images/hero-doctor.png" alt="${cfg.doctor}">
+     <div class="scene-card">${IMG(t.scene,tr.bar,true)}</div>
+     <div class="chip c1"><i></i><div>${u.openChip}<small>${u.openSub}</small></div></div>
+     <div class="chip c2"><i></i><div>${tr.bar}<small>${tr.role}</small></div></div>
    </div></div>`;
   heroTilt();
 
-  $('#svcTitle').textContent=`${t.bar} services at ${CONFIG.clinic}`;
-  $('#svcText').textContent='Tap any service to request an appointment for it.';
-  $('#cards').innerHTML=t.svc.map((s,i)=>`<div class="card rv" data-tilt="8"><div class="n">0${i+1}</div><h3>${s}</h3><button class="go" data-s="${s}">Book this</button></div>`).join('');
+  $('#svcTitle').textContent=u.svcTitle(tr.bar,cfg.clinic);
+  $('#svcText').textContent=u.svcSub;
+  $('#cards').innerHTML=tr.svc.map((s,i)=>`<div class="card rv" data-tilt="8"><div class="n">0${i+1}</div><h3>${s}</h3><button class="go" data-s="${s}">${u.bookThis}</button></div>`).join('');
   $$('.go').forEach(b=>b.addEventListener('click',()=>{$('#concern').value=b.dataset.s;$('#book').scrollIntoView({behavior:'smooth'})}));
 
   $('#focus').innerHTML=`
-   <div class="frame rv"><div class="tilt" data-tilt="6">${IMG(t.scene,t.bar)}</div>${t.scene2?`<div class="mini">${IMG(t.scene2,t.bar)}</div>`:''}</div>
-   <div class="rv"><span class="eyebrow">${t.k==='lab'?'Popular tests':'Common concerns'}</span><h2>${t.focusH}</h2><p>${t.focusP}</p>
-   <div class="chips">${t.concerns.map(c=>`<span>${c}</span>`).join('')}</div>
-   <a class="btn btn-primary" href="#book">Book a ${t.k==='lab'?'test':'consultation'}</a></div>`;
+   <div class="frame rv"><div class="tilt" data-tilt="6">${IMG(t.scene,tr.bar)}</div>${t.scene2?`<div class="mini">${IMG(t.scene2,tr.bar)}</div>`:''}</div>
+   <div class="rv"><span class="eyebrow">${t.k==='lab'?u.popTests:u.commonConcerns}</span><h2>${tr.focusH}</h2><p>${tr.focusP}</p>
+   <div class="chips">${tr.concerns.map(c=>`<span>${c}</span>`).join('')}</div>
+   <a class="btn btn-primary" href="#book">${t.k==='lab'?u.bookTest:u.bookConsult}</a></div>`;
 
-  $('#aboutTitle').textContent=`${CONFIG.doctor}, ${t.role}`;
-  $('#aboutText').textContent=`${t.qual}. Add the doctor's experience, hospitals worked at and areas of special interest here.`;
-  $('#concern').innerHTML=t.svc.map(s=>`<option>${s}</option>`).join('')+'<option>Other / not sure</option>';
+  $('#aboutTitle').textContent=u.aboutTitle(cfg.doctor,tr.role);
+  $('#aboutText').textContent=u.aboutText(tr.qual);
+  $('#concern').innerHTML=tr.svc.map(s=>`<option>${s}</option>`).join('')+`<option>${u.otherReason}</option>`;
   bindTilt($('#dyn')); bindTilt($('#hero'));
   observe();
 }
@@ -446,15 +705,27 @@ function setType(k){
   setTimeout(()=>{renderType(t);dyn.classList.remove('swap')},reduce?0:200);
 }
 
+function setLang(l){
+  if(l!=='en'&&l!=='ar')return;
+  lang=l;
+  localStorage.setItem('clinic_lang',l);
+  renderStatic();
+  renderType(current);
+}
+
+$$('.lang-sw button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
 $('#form').addEventListener('submit',e=>{
   e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
-  const msg=`Hello, I'd like to book an appointment.%0AName: ${encodeURIComponent(f.name)}%0APhone: ${encodeURIComponent(f.phone)}%0ADate: ${f.date} (${f.time})%0AReason: ${encodeURIComponent(f.concern)}`;
+  const u=UI[lang];
+  const msg=u.waText(f);
   if(/^\d{8,15}$/.test(CONFIG.whatsapp)) open(`https://wa.me/${CONFIG.whatsapp}?text=${msg}`,'_blank');
-  const T=$('#toast'); T.textContent='Request received (demo). The clinic will confirm by phone.'; T.classList.add('on'); setTimeout(()=>T.classList.remove('on'),3500); e.target.reset();
+  const T=$('#toast'); T.textContent=u.toast; T.classList.add('on'); setTimeout(()=>T.classList.remove('on'),3500); e.target.reset();
 });
 
+current=TYPES.find(t=>t.k===location.hash.slice(1))||TYPES[0];
 renderStatic();
-renderType(TYPES.find(t=>t.k===location.hash.slice(1))||TYPES[0]);
+renderType(current);
 bindTilt(); observe();
 </script>
 </body>
